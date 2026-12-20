@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badde Pawri Invitation 🎉</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #d9c5ff, #c5eaff);
+    overflow: hidden;
+}
+
+.container {
+    background: white;
+    width: 90%;
+    max-width: 430px;
+    padding: 35px 22px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 35px #9d75a955;
+}
+
+h1 {
+    color: #e84393;
+    font-size: 27px;
+}
+
+h2 {
+    color: #6c3483;
+    font-size: 21px;
+    min-height: 60px;
+}
+
+p {
+    color: #777;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 35px;
+    min-height: 55px;
+    position: relative;
+}
+
+button {
+    border: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.yes {
+    background: #ff4f9a;
+    color: white;
+}
+
+.no {
+    background: #777;
+    color: white;
+    position: relative;
+}
+
+.choice {
+    display: block;
+    margin: 15px auto;
+    width: 85%;
+    background: #f8d9ed;
+    color: #843b72;
+}
+
+.choice:hover {
+    background: #ffadd1;
+}
+
+.hidden {
+    display: none;
+}
+
+#message {
+    color: #e84393;
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- YES / NO QUIZ -->
+
+    <div id="quiz">
+        <h1>🎂 BADDE PAWRI 🎉</h1>
+        <p>You're invited to the most important party ever! 💃</p>
+        <h2 id="question">
+            Kya aap meri badde pawri me aare ho? 🥳
+        </h2>
+        <div class="buttons" id="buttons">
+            <button class="yes" onclick="yesClick()">
+                YES 💗
+            </button>
+            <button class="no" id="noBtn"
+                onmouseover="moveNo()"
+                onclick="moveNo()">
+                NO 🙄
+            </button>
+        </div>
+    </div>
+    <!-- OPTIONS SCREEN -->
+    <div id="optionsScreen" class="hidden">
+        <h1>🎉 BADDE PAWRI 🎉</h1>
+        <h2 id="optionQuestion"></h2>
+        <div id="optionButtons"></div>
+    </div>
+    <!-- FINAL SCREEN -->
+    <div id="finalScreen" class="hidden">
+        <h1>🥳 YAYYYY! 🎂</h1>
+        <h2>You're officially invited!</h2>
+        <p>Time: 1:30 Baje 🕜</p>
+	 <p>Date: 21.12.2026 📅</p>
+        <p>Venue: Mere Ghar 🏠</p>
+        <p id="message">
+            Ab gift lana mat bhoolna!🥹👉🏼👈🏼
+        </p>
+        <h1>LET'S PAWWWRIIII! 💃🎉🪩</h1>
+    </div>
+</div>
+
+<script>
+
+let currentQuestion = 0;
+
+let questions = [
+    "Kya aap meri badde pawri me aare ho? 🪩🥳",
+    "Kya aap gift laa rahe ho? 🎁"
+];
+
+
+// NO BUTTON MOVE FUNCTION
+
+function moveNo() {
+
+    const btn = document.getElementById("noBtn");
+
+    btn.style.position = "fixed";
+
+    const maxX = window.innerWidth - btn.offsetWidth - 10;
+    const maxY = window.innerHeight - btn.offsetHeight - 10;
+
+    btn.style.left = Math.max(5, Math.random() * maxX) + "px";
+    btn.style.top = Math.max(5, Math.random() * maxY) + "px";
+
+}
+
+
+// YES BUTTON FUNCTION
+
+function yesClick() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        document.getElementById("question").innerText =
+            questions[currentQuestion];
+
+        // Reset NO button position
+
+        const btn = document.getElementById("noBtn");
+
+        btn.style.position = "relative";
+        btn.style.left = "0";
+        btn.style.top = "0";
+
+    }
+
+    else {
+
+        document.getElementById("quiz").classList.add("hidden");
+
+        showOptions(
+            "Pawri ka time select kriye 🕜",
+            [
+                "1.30 Baje 🕐",
+                "Koi Samay Nhi H 💀"
+            ],
+            1
+        );
+
+    }
+
+}
+
+
+// OPTIONS FUNCTION
+
+function showOptions(question, options, correct) {
+
+    document.getElementById("optionsScreen")
+        .classList.remove("hidden");
+
+    document.getElementById("optionQuestion")
+        .innerText = question;
+
+    const area = document.getElementById("optionButtons");
+
+    area.innerHTML = "";
+
+    options.forEach((option, index) => {
+
+        const btn = document.createElement("button");
+
+        btn.className = "choice";
+
+        btn.innerText = option;
+
+
+        // CORRECT OPTION
+
+        if (index === correct - 1) {
+
+            btn.onclick = function() {
+
+                if (question.includes("time")) {
+
+                    showOptions(
+                        "Badde venue 🏛️",
+                        [
+                            "Mere Ghar 🏡",
+                            "Space Me 🚀"
+                        ],
+                        1
+                    );
+
+                }
+
+                else {
+
+                    document.getElementById("optionsScreen")
+                        .classList.add("hidden");
+
+                    document.getElementById("finalScreen")
+                        .classList.remove("hidden");
+
+                }
+
+            };
+
+        }
+
+
+        // WRONG OPTION - BUTTON BHAGNE LAGEGA 😂
+
+        else {
+
+            btn.onmouseover = function() {
+                moveChoice(btn);
+            };
+
+            btn.onclick = function() {
+                moveChoice(btn);
+            };
+
+            btn.ontouchstart = function(e) {
+                e.preventDefault();
+                moveChoice(btn);
+            };
+
+        }
+
+
+        area.appendChild(btn);
+
+    });
+
+}
+
+
+// WRONG OPTION MOVE FUNCTION
+
+function moveChoice(btn) {
+
+    btn.style.position = "fixed";
+
+    const maxX = window.innerWidth - btn.offsetWidth - 10;
+    const maxY = window.innerHeight - btn.offsetHeight - 10;
+
+    btn.style.left = Math.max(5, Math.random() * maxX) + "px";
+
+    btn.style.top = Math.max(5, Math.random() * maxY) + "px";
+
+}
+
+</script>
+
+</body>
+</html>
